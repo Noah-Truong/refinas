@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getAllGyms, getGym } from '@/data/getGym';
-import { studioPhotos } from '@/data/demoGym';
 import { gymJsonLd } from '@/lib/jsonld';
 import { Section } from '@/components/ui/Section';
 import { SiteHeader } from '@/components/gym/SiteHeader';
@@ -59,6 +58,8 @@ export default async function GymPage({ params }: { params: Promise<Params> }) {
   const { slug } = await params;
   const gym = await getGym(slug);
   if (!gym) notFound();
+  const hasVoices = (gym.voices ?? []).some((v) => v.consentConfirmed);
+  const showNews = gym.showNews !== false && (gym.news?.length ?? 0) > 0;
 
   return (
     <>
@@ -77,7 +78,7 @@ export default async function GymPage({ params }: { params: Promise<Params> }) {
             Fix Point 7/22 Task 3-A + Task 4: every band is white with right-angle
             edges — the blue/panel/tint alternation and corner cuts are retired. */}
         <GymHero gym={gym} />
-        {/* id="reserve" — landing target for every reserveUrl/primaryCtaUrl (#reserve) CTA */}
+        {/* id="reserve" — in-page trial block; the CTAs themselves go to the store's reservation calendar */}
         <Section id="reserve">
           <TrialCta gym={gym} />
         </Section>
@@ -85,23 +86,31 @@ export default async function GymPage({ params }: { params: Promise<Params> }) {
           <CampaignBanner gym={gym} />
         </Section>
         <Section>
-          <AccessNap gym={gym} photos={studioPhotos} />
+          <AccessNap gym={gym} />
         </Section>
         <Section>
           <PriceTable gym={gym} />
         </Section>
-        <Section>
-          <NearbyGyms gym={gym} />
-        </Section>
+        {(gym.nearbyGyms?.length ?? 0) > 0 && (
+          <Section>
+            <NearbyGyms gym={gym} />
+          </Section>
+        )}
         <Section>
           <TrialFlow gym={gym} />
         </Section>
-        <Section>
-          <StaffSection gym={gym} />
-        </Section>
-        <Section>
-          <VoiceSection gym={gym} />
-        </Section>
+        {/* Empty blocks are skipped whole so no blank band is left behind
+            (広島はトレーナー未掲載、会員様の声は全店未掲載、お知らせはOFF). */}
+        {gym.trainers.length > 0 && (
+          <Section>
+            <StaffSection gym={gym} />
+          </Section>
+        )}
+        {hasVoices && (
+          <Section>
+            <VoiceSection gym={gym} />
+          </Section>
+        )}
         <Section>
           <ProgramSlider gym={gym} />
         </Section>
@@ -111,9 +120,11 @@ export default async function GymPage({ params }: { params: Promise<Params> }) {
         <Section>
           <FaqAccordion gym={gym} />
         </Section>
-        <Section>
-          <TopicList gym={gym} />
-        </Section>
+        {showNews && (
+          <Section>
+            <TopicList gym={gym} />
+          </Section>
+        )}
         <Section>
           <ColumnList gym={gym} />
         </Section>

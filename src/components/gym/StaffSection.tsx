@@ -49,7 +49,7 @@ export function StaffSection({ gym }: { gym: Gym }) {
       </ul>
       {instagram && (
         <div className={styles.instagramRow}>
-          <p className={styles.instagramLabel}><JaWrap><GymName name={gym.name} />の最新情報をチェック！</JaWrap></p>
+          <p className={styles.instagramLabel}><JaWrap>Refinas公式Instagramで最新情報をチェック！</JaWrap></p>
           <Button href={instagram} variant="secondary">
             Instagram
           </Button>

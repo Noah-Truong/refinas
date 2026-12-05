@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import type { Gym } from '@/types/gym';
 import { SectionTitle } from '@/components/ui/SectionTitle';
 import styles from './CampaignBanner.module.css';
@@ -21,11 +22,24 @@ export function CampaignBanner({ gym }: { gym: Gym }) {
       <SectionTitle title={<><GymName name={gym.name} />で開催中のキャンペーン</>} />
       <div className={styles.body} data-nq-fix="5">
         <a href={href} className={styles.bannerLink}>
-          <span className={styles.banner}>
-            <span className={styles.bannerHeadline}><JaWrap>{headline}</JaWrap></span>
-            {subline && <span className={styles.bannerSubline}><JaWrap>{subline}</JaWrap></span>}
-            <span className={styles.bannerEn}>{BANNER_EN}</span>
-          </span>
+          {campaign.banner ? (
+            // Client-supplied artwork (1200×400, 2400×800 recommended). Without one the
+            // text-built banner below is shown.
+            <Image
+              src={campaign.banner.url}
+              width={campaign.banner.width}
+              height={campaign.banner.height}
+              alt={campaign.banner.alt}
+              sizes="(max-width: 840px) 100vw, 800px"
+              className={styles.bannerImage}
+            />
+          ) : (
+            <span className={styles.banner}>
+              <span className={styles.bannerHeadline}><JaWrap>{headline}</JaWrap></span>
+              {subline && <span className={styles.bannerSubline}><JaWrap>{subline}</JaWrap></span>}
+              <span className={styles.bannerEn}>{BANNER_EN}</span>
+            </span>
+          )}
         </a>
       </div>
     </>

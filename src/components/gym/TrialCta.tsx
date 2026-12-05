@@ -7,7 +7,7 @@ import { JaWrap } from '@/components/ui/JaWrap';
 
 const CHECK_ITEMS = [
   '初心者・未経験OK',
-  'ウェア・グローブ無料レンタル',
+  'グローブ無料レンタル',
   'トレーナーがマンツーマンでサポート',
 ];
 
@@ -42,7 +42,6 @@ export function TrialCta({ gym, variant = 'a' }: { gym: Gym; variant?: TrialCtaV
           <span className={styles.priceYen}>円</span>
           <span className={styles.priceTax}>（税込）</span>
         </span>
-        <s className={styles.priceBefore}>通常5,000円</s>
       </div>
       <ul className={styles.checkList}>
         {CHECK_ITEMS.map((item) => (

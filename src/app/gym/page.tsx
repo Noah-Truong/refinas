@@ -5,32 +5,34 @@ import styles from './page.module.css';
 
 export const metadata: Metadata = {
   title: '店舗一覧',
-  description: 'キックボクシングジム Refinas の店舗一覧（デモ）。',
+  description: 'キックボクシングジム Refinas（リフィナス）の店舗一覧。全国37店舗。',
 };
 
 export default async function GymListPage() {
   const gyms = await getAllGyms();
-  const areas = [...new Set(gyms.map((g) => g.area))];
+  // gyms are already in the official north → south order; keep first-seen order for groups
+  const regions = [...new Set(gyms.map((g) => g.region ?? g.area))];
 
   return (
     <main id="main" tabIndex={-1} className={styles.main}>
       <header className={styles.header}>
         <p className={styles.kicker}>GYM LIST</p>
         <h1 className={styles.title}>店舗一覧</h1>
-        <p className={styles.note}>※ デザイン確認用デモ — {gyms.length}店舗のダミーデータを表示しています（本番は38店舗）。</p>
+        <p className={styles.note}>全国{gyms.length}店舗</p>
       </header>
-      {areas.map((area) => (
-        <section key={area} className={styles.areaBlock}>
-          <h2 className={styles.areaTitle}>{area}</h2>
+      {regions.map((region) => (
+        <section key={region} className={styles.areaBlock}>
+          <h2 className={styles.areaTitle}>{region}</h2>
           <ul className={styles.list}>
             {gyms
-              .filter((g) => g.area === area)
+              .filter((g) => (g.region ?? g.area) === region)
               .map((gym) => (
                 <li key={gym.slug}>
                   <Link href={`/gym/${gym.slug}`} className={styles.card}>
                     <span className={styles.cardName}>{gym.name}</span>
                     <span className={styles.cardMeta}>
-                      {gym.access[0]?.station} 徒歩{gym.access[0]?.walkMin}分
+                      {gym.area}
+                      {gym.nearestLabel ? `｜${gym.nearestLabel}` : ''}
                     </span>
                     <span className={styles.cardArrow} aria-hidden="true" />
                   </Link>

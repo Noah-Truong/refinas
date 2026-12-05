@@ -1,6 +1,6 @@
 import { Fragment } from 'react';
 import type { ReactNode } from 'react';
-import type { Gym, Image } from '@/types/gym';
+import type { Gym } from '@/types/gym';
 import { SectionTitle } from '@/components/ui/SectionTitle';
 import { Button } from '@/components/ui/Button';
 import { PhotoSlider } from './PhotoSlider';
@@ -118,8 +118,10 @@ function FacilityIcon({ name }: { name: string }) {
 }
 
 /** Access / NAP section (LAVA block 5): labeled rows (underlined h3 + content) + map + photo slider. */
-export function AccessNap({ gym, photos }: { gym: Gym; photos: Image[] }) {
-  const nearest = gym.access[0];
+export function AccessNap({ gym }: { gym: Gym }) {
+  const photos = gym.studioPhotos?.length ? gym.studioPhotos : (gym.heroPhotos ?? [gym.heroImage]);
+  // 住所で地図を引く（座標は公式ページの埋め込み由来で建物からずれる店舗があるため）
+  const mapQuery = encodeURIComponent(gym.address);
   return (
     <>
       <SectionTitle title={<><GymName name={gym.name} />のアクセス情報</>} id="access" />
@@ -134,7 +136,8 @@ export function AccessNap({ gym, photos }: { gym: Gym; photos: Image[] }) {
             {gym.address.split(' ').map((part, i) => (
               <Fragment key={part + i}>
                 {i > 0 && ' '}
-                <span className="nobr">{part}</span>
+                {/* 長い住所の塊（「…河原町通姉小路上る410」など）は SP 幅を超えるので通常どおり折り返させる */}
+                {part.length > 16 ? part : <span className="nobr">{part}</span>}
               </Fragment>
             ))}
           </p>
@@ -143,36 +146,38 @@ export function AccessNap({ gym, photos }: { gym: Gym; photos: Image[] }) {
         {/* 2. アクセス */}
         <div className={styles.row}>
           <h3 className={styles.rowTitle}><JaWrap>アクセス</JaWrap></h3>
-          <ul className={styles.routeList}>
-            {gym.access.map((route, i) => (
-              <li key={i} className={styles.routeItem}>
-                {route.line}「{route.station}」{route.exit ? `${route.exit} ` : ''}徒歩
-                {route.walkMin}分
-              </li>
-            ))}
-          </ul>
+          {gym.access.length > 0 && (
+            <ul className={styles.routeList}>
+              {/* 公式ページの表記をそのまま掲載（client 2026-11：路線名なしはHP引用のまま） */}
+              {gym.access.map((route, i) => (
+                <li key={i} className={styles.routeItem}>
+                  <JaWrap>{route.text}</JaWrap>
+                </li>
+              ))}
+            </ul>
+          )}
           {gym.parking && (
             <p className={styles.parking}>
-              ■駐車場・駐輪場：<JaWrap>{gym.parking}</JaWrap>
+              ■駐車場：<JaWrap>{gym.parking}</JaWrap>
             </p>
           )}
           <iframe
-            src={`https://maps.google.com/maps?q=${gym.geo.lat},${gym.geo.lng}&z=16&output=embed`}
-            title="地図"
+            src={`https://maps.google.com/maps?q=${mapQuery}&z=17&output=embed`}
+            title={`${gym.name}の地図`}
             loading="lazy"
             className={styles.map}
           />
-          <details className={styles.directions}>
-            <summary className={styles.directionsSummary}><JaWrap><GymName name={gym.name} />への詳しい経路</JaWrap></summary>
-            <div className={styles.directionsBody}>
-              <p className={styles.text}>
-                <JaWrap>{nearest
-                  ? `${nearest.station}${nearest.exit ? `の${nearest.exit}` : 'の改札'}を出て、大通り沿いにまっすぐお進みください。最初の交差点を渡ってすぐのビルにスタジオがございます。入口の「Refinas」の赤いサインが目印です。`
-                  : 'お近くの駅からのご来店方法は、お気軽にお電話にてお問い合わせください。'}
-                {gym.accessNote ? ` ${gym.accessNote}` : ''}</JaWrap>
-              </p>
-            </div>
-          </details>
+          {/* 詳しい経路：店舗ごとの文章が届くまで非表示（client 2026-11：経路は一旦空欄） */}
+          {gym.accessNote && (
+            <details className={styles.directions}>
+              <summary className={styles.directionsSummary}><JaWrap><GymName name={gym.name} />への詳しい経路</JaWrap></summary>
+              <div className={styles.directionsBody}>
+                <p className={styles.text}>
+                  <JaWrap>{gym.accessNote}</JaWrap>
+                </p>
+              </div>
+            </details>
+          )}
         </div>
 
         {/* 3. 営業時間 */}

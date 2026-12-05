@@ -87,8 +87,7 @@ export function PriceTable({ gym }: { gym: Gym }) {
       <p className={styles.footnote}><JaWrap>
         ※ 表示価格はすべて税込です。
         <br />
-        ※ 月会費とは別に事務手数料を頂戴する場合がございます。
-        <br />※ プラン内容・料金は店舗により変更となる場合がございます。</JaWrap>
+        ※ 入会金は0円です。ご入会時に事務手数料2,200円（税込）を頂戴します。</JaWrap>
       </p>
 
       {/* 7c. options */}
@@ -104,7 +103,7 @@ export function PriceTable({ gym }: { gym: Gym }) {
                       <JaWrap>{option.name}</JaWrap>
                     </span>
                     <span className={styles.optionPrice}>
-                      <span className="nobr">+{option.price.toLocaleString()}円</span>
+                      <span className="nobr">{option.priceLabel ?? `+${option.price.toLocaleString()}円`}</span>
                     </span>
                   </summary>
                   <div className={styles.optionBody}>

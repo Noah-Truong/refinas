@@ -10,7 +10,6 @@ const SLIDE_SECONDS = 5;
 
 /** Hero: crossfading photo slideshow + overlaid store name (H1) + catch copy / station / target notes below. */
 export function GymHero({ gym }: { gym: Gym }) {
-  const nearest = gym.access[0];
   const slides = gym.heroPhotos?.length ? gym.heroPhotos : [gym.heroImage];
   return (
     <div className={styles.hero}>
@@ -49,17 +48,20 @@ export function GymHero({ gym }: { gym: Gym }) {
               />
             ))}
           <div className={styles.overlay} aria-hidden="true" />
-          {/* 3-crown award badge, moved up from VOICE (client requests #1 / #8) */}
-          <Image
-            src="/photos/award-2025.png"
-            width={1500}
-            height={1487}
-            alt="フィットネスクラブ部門3冠受賞：お客様満足度・口コミ人気・トレーナーの親切丁寧度 No.1（JMR調べ）"
-            sizes="(max-width: 640px) 120px, 180px"
-            loading="eager"
-            className={styles.award}
-            data-nq-fix="1 8"
-          />
+          {/* Award badge (client requests #1 / #8) — the slot stays, but it renders only once
+              the client supplies a badge image (client 2026-11: 後から設置できる形で空欄). */}
+          {gym.awardBadge && (
+            <Image
+              src={gym.awardBadge.url}
+              width={gym.awardBadge.width}
+              height={gym.awardBadge.height}
+              alt={gym.awardBadge.alt}
+              sizes="(max-width: 640px) 120px, 180px"
+              loading="eager"
+              className={styles.award}
+              data-nq-fix="1 8"
+            />
+          )}
           <div className={styles.titleWrapper}>
             <p className={styles.brandLabel}><JaWrap>{gym.brandLabel}</JaWrap></p>
             <h1 className={styles.title}>
@@ -76,16 +78,10 @@ export function GymHero({ gym }: { gym: Gym }) {
             <JaWrap>{gym.catchCopy}</JaWrap>
           </h2>
           <ul className={styles.badges}>
-            {nearest && (
-              <li className={styles.badge}>
-                {nearest.station}
-                {nearest.exit ? ` ${nearest.exit}` : ''} 徒歩{nearest.walkMin}分
-              </li>
-            )}
+            {gym.nearestLabel && <li className={styles.badge}><JaWrap>{gym.nearestLabel}</JaWrap></li>}
             {gym.targetNote && <li className={styles.badge}><JaWrap>{gym.targetNote}</JaWrap></li>}
-            {gym.studioType && !gym.targetNote?.includes(gym.studioType) && (
-              <li className={styles.badge}><JaWrap>{gym.studioType}</JaWrap></li>
-            )}
+            {/* 男女可は別の四角枠で表示（client 2026-12） */}
+            {gym.studioType && <li className={styles.badge}><JaWrap>{gym.studioType}</JaWrap></li>}
           </ul>
         </div>
       </Container>

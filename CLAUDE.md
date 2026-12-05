@@ -6,7 +6,7 @@ Next.js 15 (App Router, TS, CSS Modules — no Tailwind, no UI deps) demo reprod
 
 ## Commands
 - `npm run dev` / `npm run build` / `npm start`
-- Demo routes: `/gym/shibuya` (primary), `/gym/refinas_ikebukuro`, `/gym/yokohama`, `/gym` (list)
+- Routes: `/gym/<slug>` for all 37 stores (slugs = the official refinas.jp URLs), `/gym` (list)
 
 ## Rules
 - All colors/spacing/type via CSS vars in `src/styles/tokens.css` — never hardcode colors.
@@ -14,8 +14,11 @@ Next.js 15 (App Router, TS, CSS Modules — no Tailwind, no UI deps) demo reprod
   (type: `src/types/gym.ts`), and do NOT render their own `<Section>` — `app/gym/[slug]/page.tsx`
   wraps them and owns the background/corner-cut alternation. `SiteFooter` renders its own `<footer>`.
 - Section order is fixed (spec §5, 16 blocks) — do not reorder.
-- Data access goes through `getGym(slug)`/`getAllGyms()` in `src/data/getGym.ts`; the demo reads
-  `src/data/demoGym.ts`, the real build will swap in CMS fetching with the same signatures.
+- Data access goes through `getGym(slug)`/`getAllGyms()` in `src/data/getGym.ts`, which reads
+  `src/data/gyms.ts` (37 stores = `stores.generated.ts` per-store facts + `brand.ts` shared content).
+  `stores.generated.ts` and `public/stores/`, `public/trainers/`, `public/columns/` are generated from
+  the official store pages — do not hand-edit store facts there; brand-wide copy lives in `brand.ts`.
+  The CMS build will swap in fetching with the same signatures.
 - Design language (red/blue/white per client minutes `context/02-client-feedback/2026-07-07-fix1-minutes.pdf`; surface
   language matched to yoga-lava.com 2026-07-15): brand red #D8212C for CTA/emphasis, brand blue
   #0E6EB8 for contrast bands/secondary accents, white/#F8F7F7 grounds — no black/dark grounds,

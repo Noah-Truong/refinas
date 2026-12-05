@@ -144,13 +144,6 @@
   color: var(--color-muted);
 }
 
-.priceBefore {
-  font-size: var(--text-small);
-  font-weight: 700;
-  color: var(--color-muted);
-  text-decoration-color: var(--color-brand);
-  text-decoration-thickness: 2px;
-}
 
 /* --- check list --- */
 .checkList {
