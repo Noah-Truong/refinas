@@ -7,18 +7,6 @@ import styles from './SiteFooter.module.css';
 import { JaWrap } from '@/components/ui/JaWrap';
 import { Fragment } from 'react';
 
-// Legal/company links required by the footer composition (spec §5 block 16).
-// Placeholder targets until the real-build pages exist; FAQ is omitted — the
-// support band above already links to #faq.
-const FOOTER_NAV = [
-  '会社概要',
-  '採用情報',
-  'プライバシーポリシー',
-  '特定商取引法に基づく表記',
-  'サイトご利用上の注意',
-  'サイトマップ',
-];
-
 const MARQUEE_TEXT = 'REFINE YOUR IDEAL — KICKBOXING STUDIO REFINAS — ';
 
 function InstagramIcon() {
@@ -136,17 +124,7 @@ export function SiteFooter({ gym }: { gym: Gym }) {
         </p>
         <Container>
           <div className={styles.footerInner}>
-            <nav aria-label="フッターナビゲーション">
-              <ul className={styles.nav}>
-                {FOOTER_NAV.map((label) => (
-                  <li key={label}>
-                    <a href="#" className={styles.navLink}>
-                      <JaWrap>{label}</JaWrap>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </nav>
+            {/* 会社概要・規約などのリンク列は削除（client 2026-12）。会員規約リンクの扱いは確認中 */}
             {sns.length > 0 && (
               <ul className={styles.snsList}>
                 {sns.map((item) => (

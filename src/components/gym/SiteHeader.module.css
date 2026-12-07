@@ -41,97 +41,48 @@
 .navArea {
   margin-left: auto;
   display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 4px;
-}
-
-.storeRow {
-  display: flex;
   align-items: center;
   gap: var(--space-2);
-  font-size: var(--text-small);
-  font-weight: 700;
 }
 
-.storeRow a {
-  padding: 4px 2px;
+.siteNav {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 1.4vw, 22px);
+  font-size: var(--text-small);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.siteNav a {
+  padding: 6px 0;
   border-bottom: 2px solid transparent;
   transition: border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
 }
 
-.storeRow a:hover {
-  color: var(--color-ink);
+.siteNav a:hover {
   border-color: var(--color-brand);
 }
 
-.storeName {
-  color: var(--color-brand);
-  font-family: var(--font-heading);
-  max-width: 14em;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+.sns {
+  display: flex;
+  align-items: center;
+  gap: 4px;
 }
 
-.dropdown {
-  position: relative;
-}
-
-.dropdownButton {
+.sns a,
+.drawerSns a {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  font-weight: 700;
-  font-size: var(--text-small);
-  padding: 4px 2px;
-  color: inherit;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  color: var(--color-ink);
+  transition: color var(--dur-fast) var(--ease-out);
 }
 
-.chevronDown {
-  width: 6px;
-  height: 6px;
-  border-bottom: 2px solid var(--color-brand);
-  border-right: 2px solid var(--color-brand);
-  transform: rotate(45deg) translateY(-2px);
-}
-
-.dropdownList {
-  position: absolute;
-  top: calc(100% + 8px);
-  right: 0;
-  min-width: 180px;
-  background: var(--color-base);
-  border: 1px solid var(--color-border);
-  border-top: 2px solid var(--color-brand);
-  box-shadow: var(--shadow-2);
-  padding: 8px 0;
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(-4px);
-  transition: opacity var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out),
-    visibility var(--dur-fast);
-}
-
-/* [data-open] = click-toggled (the accessible path, mirrored by aria-expanded);
-   :hover / :focus-within keep the original pointer + tab behaviour. */
-.dropdownList[data-open],
-.dropdown:hover .dropdownList,
-.dropdown:focus-within .dropdownList {
-  opacity: 1;
-  visibility: visible;
-  transform: translateY(0);
-}
-
-.dropdownList a {
-  display: block;
-  padding: 8px 16px;
-  font-size: var(--text-small);
-  white-space: nowrap;
-}
-
-.dropdownList a:hover {
-  background: var(--color-brand-tint);
+.sns a:hover,
+.drawerSns a:hover {
   color: var(--color-brand);
 }
 
@@ -142,8 +93,12 @@
   margin-top: -10px; /* cancel .inner's top padding so the tab touches the viewport edge */
   display: inline-flex;
   align-items: center;
-  min-height: 52px;
-  padding: 10px 24px;
+  justify-content: center;
+  text-align: center;
+  line-height: 1.35;
+  white-space: nowrap;
+  min-height: 64px;
+  padding: 10px 22px;
   background: var(--color-brand);
   color: var(--color-on-brand);
   font-family: var(--font-heading);
@@ -246,6 +201,16 @@
   font-size: var(--text-small);
 }
 
+.drawerList + .drawerList {
+  margin-top: var(--space-3);
+}
+
+.drawerSns {
+  display: flex;
+  gap: var(--space-1);
+  margin-top: var(--space-2);
+}
+
 .backdrop {
   position: fixed;
   inset: 0;
@@ -290,8 +255,22 @@
 }
 
 /* ---------- Responsive ---------- */
+/* the 7 site links need ~1180px; below that they move into the drawer */
+@media (max-width: 1180px) {
+  .navArea {
+    display: none;
+  }
+
+  .headerCta {
+    margin-left: auto;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+}
+
 @media (max-width: 900px) {
-  .navArea,
   .headerCta {
     display: none;
   }

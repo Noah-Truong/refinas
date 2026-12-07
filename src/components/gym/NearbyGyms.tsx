@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/Button';
 import styles from './NearbyGyms.module.css';
 import { GymName } from '@/components/ui/GymName';
 import { JaWrap } from '@/components/ui/JaWrap';
+import { STORE_COUNT } from '@/data/brand';
 
 /** Nearby stores list (LAVA block 8): border-divided full-width arrow-link rows. */
 export function NearbyGyms({ gym }: { gym: Gym }) {
@@ -15,7 +16,7 @@ export function NearbyGyms({ gym }: { gym: Gym }) {
         title={<><GymName name={gym.name} />の近くの店舗</>}
         lead={
           <>
-            <em>フルアクセス</em>プランなら、全38店舗を相互にご利用いただけます。
+            <em>フルアクセス</em>プランなら、全{STORE_COUNT}店舗を相互にご利用いただけます。
           </>
         }
       />

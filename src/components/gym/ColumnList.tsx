@@ -33,7 +33,7 @@ export function ColumnList({ gym }: { gym: Gym }) {
         ))}
       </ul>
       <div className={styles.buttonWrapper}>
-        <Button href="#column" variant="ghost">
+        <Button href="https://refinas.jp/column/" variant="ghost">
           他のコラムを読む
         </Button>
       </div>

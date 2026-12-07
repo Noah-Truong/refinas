@@ -1,12 +1,12 @@
 import Image from 'next/image';
 import type { Gym } from '@/types/gym';
-import { studioPhotos } from '@/data/demoGym';
+import { brandPhotos } from '@/data/brand';
 import styles from './BrandConcept.module.css';
 import { JaWrap } from '@/components/ui/JaWrap';
 
 /** Brand concept: split photo + centered brand statement (LAVA's closing brand block). */
 export function BrandConcept({ gym }: { gym: Gym }) {
-  const photo = studioPhotos[6];
+  const photo = brandPhotos.concept;
   return (
     <div className={styles.split}>
       <div className={styles.photoWrapper}>

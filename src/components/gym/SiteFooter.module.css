@@ -182,24 +182,6 @@
   padding-top: var(--space-6);
 }
 
-.nav {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--space-1) var(--space-3);
-  list-style: none;
-}
-
-.navLink {
-  font-size: var(--text-small);
-  color: var(--color-body);
-  transition: color var(--dur-fast) var(--ease-out);
-}
-
-.navLink:hover {
-  color: var(--color-brand-blue);
-}
-
 .snsList {
   display: flex;
   gap: var(--space-3);
@@ -229,18 +211,6 @@
   /* reserve room for the fixed bottom quick-nav so the copyright isn't covered */
   .footerProper {
     padding-bottom: calc(var(--space-6) + 56px + env(safe-area-inset-bottom));
-  }
-
-  /* Footer links were 19px tall — below any touch-target guideline. Real padding
-     rather than a negative-inset overlay, so neighbouring rows can't overlap;
-     the row gap drops to 0 because the padding now provides the separation. */
-  .nav {
-    row-gap: 0;
-  }
-
-  .navLink {
-    display: inline-block;
-    padding: 13px 0;
   }
 
   .snsLink {

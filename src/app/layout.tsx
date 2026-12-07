@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     template: '%s｜キックボクシングジム Refinas',
   },
   description:
-    '「理想」に向かい「輝き続ける」人々のために。初心者・女性歓迎のキックボクシングジム Refinas（リフィナス）。全38店舗。',
+    '「理想」に向かい「輝き続ける」人々のために。初心者・女性歓迎のキックボクシングジム Refinas（リフィナス）。全37店舗。',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

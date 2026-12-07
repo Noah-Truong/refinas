@@ -5,7 +5,8 @@ export type Gym = {
   slug: string;                 // post slug (URL)
   name: string;                 // store name (e.g. "キックボクシング渋谷 Refinas")
   nameKana?: string;
-  area: string;                 // area/prefecture (list grouping key)
+  area: string;                 // prefecture label, e.g. "東京" (list grouping key)
+  region?: string;              // e.g. "関東" (list page section)
   brandLabel: string;           // e.g. "キックボクシングスタジオ"
   status: 'published' | 'preparing';
 
@@ -13,16 +14,22 @@ export type Gym = {
   catchCopy: string;
   heroImage: Image;            // lead photo — also the OG-image fallback
   heroPhotos?: Image[];        // full hero slideshow (falls back to [heroImage])
-  targetNote?: string;          // e.g. "初心者歓迎・男女共用"
+  /** hero badge for the nearest station, e.g. "渋谷駅 徒歩5分" (hidden when the store has none) */
+  nearestLabel?: string;
+  /** award badge in the hero — rendered only when set (client: 後から設置できる形で空欄) */
+  awardBadge?: Image;
+  targetNote?: string;          // e.g. "初心者歓迎"
 
   // ② Access / NAP
   postalCode: string;
   address: string;
   tel: string;
-  access: Array<{ line: string; station: string; exit?: string; walkMin: number }>;
+  /** access lines quoted as-is from the official store page (client: 路線名なしはHP引用のまま) */
+  access: Array<{ text: string }>;
+  /** route description under the map — empty for now (client: 経路は一旦空欄) */
   accessNote?: string;
   parking?: string;
-  geo: { lat: number; lng: number };
+  geo?: { lat: number; lng: number };
   mapPlaceId?: string;
 
   // Hours
@@ -43,7 +50,8 @@ export type Gym = {
     isRecommended: boolean;
     ctaUrl?: string;
   }>;
-  options?: Array<{ name: string; price: number; note?: string }>;
+  /** priceLabel overrides the "+{price}円" display (e.g. a price that differs by plan) */
+  options?: Array<{ name: string; price: number; priceLabel?: string; note?: string }>;
   campaign?: { active: boolean; title?: string; banner?: Image; url?: string };
 
   // ④ Programs / Schedule
@@ -59,6 +67,9 @@ export type Gym = {
   schedulePdf?: File;
   reserveUrl?: string;
 
+  /** studio photos for the 店舗の雰囲気 slider (falls back to heroPhotos) */
+  studioPhotos?: Image[];
+
   // ⑤ Staff / Voices
   trainers: Array<{ name: string; nameKana?: string; role?: string; profile: string; photo?: Image }>;
   /** consentConfirmed is required by checklist ⑪ (★) — voices without it are never rendered */
@@ -66,6 +77,8 @@ export type Gym = {
 
   // ⑥ FAQ / News / Nearby
   faqs: Array<{ q: string; a: string }>;
+  /** お知らせ section toggle — off for now (client 2026-12) */
+  showNews?: boolean;
   news?: Array<{ date: string; title: string; url: string; important?: boolean; pdf?: boolean }>;
   nearbyGyms?: Array<{ slug: string; name: string; accessNote?: string }>;
   /** ⑦ Column: brand-wide article picks (image card + title) */

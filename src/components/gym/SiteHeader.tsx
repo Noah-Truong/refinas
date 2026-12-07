@@ -7,21 +7,51 @@ import type { Gym } from '@/types/gym';
 import styles from './SiteHeader.module.css';
 import { GymName } from '@/components/ui/GymName';
 
+/** Site-wide nav — same links as the refinas.jp header (client 2026-12: 「Headerこれにする」). */
+const OFFICIAL = 'https://refinas.jp';
+const siteNav = [
+  { label: 'リフィナスについて', href: `${OFFICIAL}/about/` },
+  { label: 'メニュー/料金紹介', href: `${OFFICIAL}/menu/` },
+  { label: 'トレーナー紹介', href: `${OFFICIAL}/trainer/` },
+  { label: 'ブログ', href: `${OFFICIAL}/blog/` },
+  { label: 'コラム', href: `${OFFICIAL}/column/` },
+  { label: '店舗一覧', href: '/gym' },
+  { label: '採用サイト', href: `${OFFICIAL}/recruit/` },
+] as const;
+
+const SNS = {
+  facebook: 'https://www.facebook.com/refinas2017/',
+  instagram: 'https://www.instagram.com/refinas_kickboxing_studio/',
+};
+
+/** In-page anchors for this store (SP drawer). */
 const storeNav = [
   { label: 'アクセス', href: '#access' },
   { label: '料金', href: '#price' },
   { label: '体験の流れ', href: '#flow' },
-] as const;
-
-const storeDetailNav = [
-  { label: 'プログラム', href: '#program' },
   { label: 'トレーナー紹介', href: '#staff' },
+  { label: 'プログラム', href: '#program' },
   { label: 'スケジュール', href: '#schedule' },
-  { label: 'トピックス', href: '#topics' },
   { label: 'よくあるご質問', href: '#faq' },
 ] as const;
 
-/** Sticky site header: logo + store-scoped nav + trial CTA. Mirrors LAVA's 2-row header + SP drawer. */
+function SnsIcon({ kind }: { kind: 'facebook' | 'instagram' }) {
+  return (
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      {kind === 'facebook' ? (
+        <path d="M14 8h2.5V4.5H14A3.5 3.5 0 0 0 10.5 8v2.5H8V14h2.5v6.5H14V14h2.5l.5-3.5h-3V8.5A.5.5 0 0 1 14 8z" />
+      ) : (
+        <>
+          <rect x="3.5" y="3.5" width="17" height="17" rx="5" />
+          <circle cx="12" cy="12" r="4" />
+          <circle cx="17.2" cy="6.8" r="0.6" fill="currentColor" />
+        </>
+      )}
+    </svg>
+  );
+}
+
+/** Sticky site header: logo + refinas.jp site nav + SNS + trial CTA, SP drawer and bottom quick-nav. */
 export function SiteHeader({
   gym,
   ctaLabel = gym.primaryCtaLabel,
@@ -36,7 +66,6 @@ export function SiteHeader({
 }) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [detailOpen, setDetailOpen] = useState(false);
   const hamburgerRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -56,18 +85,17 @@ export function SiteHeader({
   // Escape closes whichever disclosure is open. Closing the drawer hands focus back to
   // the hamburger, otherwise focus would be stranded on a now-hidden element.
   useEffect(() => {
-    if (!menuOpen && !detailOpen) return;
+    if (!menuOpen) return;
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key !== 'Escape') return;
-      setDetailOpen(false);
-      if (menuOpen) {
-        setMenuOpen(false);
-        hamburgerRef.current?.focus();
-      }
+      setMenuOpen(false);
+      hamburgerRef.current?.focus();
     };
     document.addEventListener('keydown', onKeyDown);
     return () => document.removeEventListener('keydown', onKeyDown);
-  }, [menuOpen, detailOpen]);
+  }, [menuOpen]);
+
+  const anchors = storeNav.filter((item) => item.href !== '#staff' || gym.trainers.length > 0);
 
   return (
     <>
@@ -87,47 +115,33 @@ export function SiteHeader({
             />
           </Link>
 
-          <div className={styles.navArea}>
-            {/* 会員ログインは提供なし（情報収集チェックリスト：会員ログインURL＝なし） */}
-            <nav aria-label="店舗内ナビゲーション">
-              <ul className={styles.storeRow}>
-                <li className={styles.storeName}>{gym.name}</li>
-                {storeNav.map((item) => (
-                  <li key={item.href}>
-                    <Link href={item.href}>{item.label}</Link>
-                  </li>
-                ))}
-                <li className={styles.dropdown} onMouseLeave={() => setDetailOpen(false)}>
-                  <button
-                    type="button"
-                    className={styles.dropdownButton}
-                    aria-expanded={detailOpen}
-                    aria-controls="store-detail-nav"
-                    onClick={() => setDetailOpen((open) => !open)}
-                  >
-                    店舗の詳しい情報
-                    <span className={styles.chevronDown} aria-hidden="true" />
-                  </button>
-                  <ul id="store-detail-nav" className={styles.dropdownList} data-open={detailOpen || undefined}>
-                    {storeDetailNav.map((item) => (
-                      <li key={item.href}>
-                        <Link href={item.href} onClick={() => setDetailOpen(false)}>
-                          {item.label}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
+          <nav className={styles.navArea} aria-label="サイトメニュー">
+            <ul className={styles.siteNav}>
+              {siteNav.map((item) => (
+                <li key={item.href}>
+                  <a href={item.href}>{item.label}</a>
                 </li>
-                <li>
-                  <Link href="/gym">他の店舗を探す</Link>
-                </li>
-              </ul>
-            </nav>
-          </div>
+              ))}
+            </ul>
+            <ul className={styles.sns}>
+              <li>
+                <a href={SNS.facebook} target="_blank" rel="noopener noreferrer" aria-label="Refinas 公式Facebook">
+                  <SnsIcon kind="facebook" />
+                </a>
+              </li>
+              <li>
+                <a href={SNS.instagram} target="_blank" rel="noopener noreferrer" aria-label="Refinas 公式Instagram">
+                  <SnsIcon kind="instagram" />
+                </a>
+              </li>
+            </ul>
+          </nav>
 
-          <Link href={gym.primaryCtaUrl} className={styles.headerCta}>
-            {ctaShortLabel}
-          </Link>
+          <a href={gym.primaryCtaUrl} className={styles.headerCta}>
+            初回無料体験
+            <br />
+            今すぐ予約する
+          </a>
 
           <button
             ref={hamburgerRef}
@@ -162,17 +176,34 @@ export function SiteHeader({
           <li className={styles.drawerStoreName}>
             <GymName name={gym.name} />
           </li>
-          {[...storeNav, ...storeDetailNav].map((item) => (
+          {anchors.map((item) => (
             <li key={item.href}>
               <Link href={item.href} onClick={() => setMenuOpen(false)}>
                 {item.label}
               </Link>
             </li>
           ))}
+        </ul>
+        <ul className={styles.drawerList}>
+          <li className={styles.drawerStoreName}>Refinas</li>
+          {siteNav.map((item) => (
+            <li key={item.href}>
+              <a href={item.href} onClick={() => setMenuOpen(false)}>
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <ul className={styles.drawerSns}>
           <li>
-            <Link href="/gym" onClick={() => setMenuOpen(false)}>
-              {gym.area}の他の店舗を探す
-            </Link>
+            <a href={SNS.facebook} target="_blank" rel="noopener noreferrer" aria-label="Refinas 公式Facebook">
+              <SnsIcon kind="facebook" />
+            </a>
+          </li>
+          <li>
+            <a href={SNS.instagram} target="_blank" rel="noopener noreferrer" aria-label="Refinas 公式Instagram">
+              <SnsIcon kind="instagram" />
+            </a>
           </li>
         </ul>
       </nav>
