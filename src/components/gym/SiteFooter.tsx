@@ -7,6 +7,9 @@ import styles from './SiteFooter.module.css';
 import { JaWrap } from '@/components/ui/JaWrap';
 import { Fragment } from 'react';
 
+/** 会員規約（令和7年7月1日発効）— refinas.jp 掲載のPDF */
+const MEMBER_TERMS_URL = 'https://refinas.jp/wp/wp-content/uploads/1356144f490feb5bd66a26003568ac8b.pdf';
+
 const MARQUEE_TEXT = 'REFINE YOUR IDEAL — KICKBOXING STUDIO REFINAS — ';
 
 function InstagramIcon() {
@@ -124,7 +127,10 @@ export function SiteFooter({ gym }: { gym: Gym }) {
         </p>
         <Container>
           <div className={styles.footerInner}>
-            {/* 会社概要・規約などのリンク列は削除（client 2026-12）。会員規約リンクの扱いは確認中 */}
+            {/* 規約は特定商取引法の表記ではなく会員規約のみ（client 2026-12） */}
+            <a href={MEMBER_TERMS_URL} className={styles.termsLink} target="_blank" rel="noopener noreferrer">
+              会員規約（PDF）
+            </a>
             {sns.length > 0 && (
               <ul className={styles.snsList}>
                 {sns.map((item) => (

@@ -200,6 +200,16 @@
   color: var(--color-brand);
 }
 
+.termsLink {
+  font-size: var(--text-small);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.termsLink:hover {
+  color: var(--color-brand);
+}
+
 .copyright {
   font-family: var(--font-heading);
   font-size: var(--text-small);
