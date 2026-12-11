@@ -13,6 +13,7 @@ import {
   paymentMethods,
   plans,
   programs,
+  voiceInstagram,
 } from './brand';
 
 /**
@@ -59,14 +60,16 @@ export const gyms: Gym[] = storeRecords.map((r): Gym => {
     reserveUrl: r.reserveUrl,
 
     studioPhotos: r.studioPhotos.length ? r.studioPhotos : heroPhotos,
+    // トレーナーが不明な店舗は空欄のまま（client 2026-12）— 欄ごと非表示になる
     trainers: r.trainers.map((t) => ({
       name: t.name,
       role: t.role ?? undefined,
       profile: t.profile,
       photo: t.photo ?? undefined,
     })),
-    // 会員様の声：公式の voice ページに掲載用の文章がないため、届くまで非表示
+    // 会員様の声：文章の声はなし。公式 voice ページの Instagram 投稿を全店に掲載（client 2026-12）
     voices: [],
+    voiceInstagram,
 
     faqs,
     // お知らせ：OFF（client 2026-12）

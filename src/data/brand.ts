@@ -2,7 +2,7 @@ import type { Gym, Image } from '@/types/gym';
 
 // ---------------------------------------------------------------------------
 // Brand-wide content shared by every store page. Confirmed with the client
-// (東元様, 2026-11〜12) unless marked 要確認:
+// (東元様, 2026-11〜12):
 //  - 料金・プログラム・設備は全店共通（設備は渋谷と同じ）
 //  - 体験レッスン0円（「通常5,000円」の表記は削除）
 //  - 入会金0円・事務手数料2,200円（税込）
@@ -10,6 +10,8 @@ import type { Gym, Image } from '@/types/gym';
 //  - 持ち物：裸足で行うためシューズ不要。動きやすい服装と飲み物
 //  - 定休日：毎週月曜（祝日の月曜も休館）。最終来館は閉店1時間前（全店共通）
 //  - 電話は全店 0120-181-199
+//  - ウェアレンタル 300円/回。プログラム8種・FAQの文面は使用OK
+//  - 会員様の声は refinas.jp/voice/ の Instagram 投稿を全店に掲載
 // ---------------------------------------------------------------------------
 
 export const BRAND_TEL = '0120-181-199';
@@ -68,8 +70,7 @@ export const options: Gym['options'] = [
     priceLabel: '+3,000円/月〜',
     note: 'プラチナ・フルアクセス +3,000円/月、シルバー +2,000円/月',
   },
-  // 要確認：300円の単位（1回／月）は未確認のため単位を付けずに表示
-  { name: 'ウェアレンタル', price: 300, priceLabel: '300円' },
+  { name: 'ウェアレンタル', price: 300, priceLabel: '+300円/回' },
 ];
 
 export const campaign: NonNullable<Gym['campaign']> = {
@@ -193,6 +194,15 @@ export const facilities: string[] = [
   'レンタルウェア',
   'パワーラック',
   'リング',
+];
+
+/** 会員様の声：refinas.jp/voice/ に掲載の Instagram 投稿（全店共通・client 2026-12） */
+export const voiceInstagram: string[] = [
+  'https://www.instagram.com/p/CR6EZ0GBEoq/',
+  'https://www.instagram.com/p/CSOZLYQLUDV/',
+  'https://www.instagram.com/p/CSfzGsnF1v5/',
+  'https://www.instagram.com/p/CStBqGvLE_w/',
+  'https://www.instagram.com/p/CUWzNagLIix/',
 ];
 
 export const paymentMethods: string[] = ['月会費：口座振替', '初期費用：現金・クレジットカード'];
