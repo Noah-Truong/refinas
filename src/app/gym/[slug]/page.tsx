@@ -58,7 +58,8 @@ export default async function GymPage({ params }: { params: Promise<Params> }) {
   const { slug } = await params;
   const gym = await getGym(slug);
   if (!gym) notFound();
-  const hasVoices = (gym.voices ?? []).some((v) => v.consentConfirmed);
+  const hasVoices =
+    (gym.voices ?? []).some((v) => v.consentConfirmed) || (gym.voiceInstagram?.length ?? 0) > 0;
   const showNews = gym.showNews !== false && (gym.news?.length ?? 0) > 0;
 
   return (
