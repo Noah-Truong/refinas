@@ -17,6 +17,8 @@ import type { Gym, Image } from '@/types/gym';
 export const BRAND_TEL = '0120-181-199';
 export const BRAND_INSTAGRAM = 'https://www.instagram.com/refinas_kickboxing_studio/';
 export const STORE_COUNT = 37;
+/** Brand-level trial booking (store-less pages such as /gym/) — same link as the refinas.jp header CTA. */
+export const BRAND_RESERVE_URL = 'https://refinas.net/reservation_system/index.php?_src=hptop';
 
 /** Brand photos (BrandConcept / fallback hero). */
 export const brandPhotos = {

@@ -11,10 +11,10 @@ export function Breadcrumb({ gym }: { gym: Gym }) {
           <Link href="/">Refinasトップ</Link>
         </li>
         <li>
-          <Link href="/gym">店舗一覧</Link>
+          <Link href="/gym/">店舗一覧</Link>
         </li>
         <li>
-          <Link href="/gym">{gym.area}</Link>
+          <Link href="/gym/">{gym.area}</Link>
         </li>
         <li aria-current="page">{gym.name}</li>
       </ol>

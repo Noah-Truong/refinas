@@ -38,19 +38,29 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const { slug } = await params;
   const gym = await getGym(slug);
   if (!gym) return {};
-  // Authored SEO titles are complete — bypass the layout's title template ({ absolute })
-  // so the brand suffix isn't appended twice.
+  // The <title> is kept identical to the live refinas.jp page (store name, e.g.
+  // "キックボクシング渋谷 Refinas") because the URLs are inherited for SEO — the layout's
+  // brand suffix would only repeat "Refinas", so it is bypassed with { absolute }.
   const title = gym.seo?.title ?? gym.name;
-  const metaTitle: Metadata['title'] = gym.seo?.title ? { absolute: gym.seo.title } : gym.name;
+  const metaTitle: Metadata['title'] = { absolute: title };
+  const url = `/gym/${gym.slug}/`;
   const description =
     gym.seo?.description ??
     `${gym.name}（${gym.area}）の料金・アクセス・トレーナー情報。${gym.catchCopy}`;
   return {
     title: metaTitle,
     description,
-    openGraph: { title, description, type: 'article', images: [gym.heroImage.url] },
+    openGraph: {
+      title,
+      description,
+      url,
+      type: 'website',
+      locale: 'ja_JP',
+      siteName: 'キックボクシングジム Refinas',
+      images: [gym.seo?.ogImage ?? { url: `/og/${gym.slug}.jpg`, width: 1200, height: 630, alt: gym.name }],
+    },
     twitter: { card: 'summary_large_image' },
-    alternates: { canonical: `/gym/${gym.slug}` },
+    alternates: { canonical: url },
   };
 }
 

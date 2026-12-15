@@ -108,6 +108,11 @@
 
 .igItem {
   min-width: 0;
+  /* embed.js first inserts each iframe absolutely positioned at full page width before
+     sizing it — make the item its containing block and clip that moment, so the page
+     never widens */
+  position: relative;
+  overflow: hidden;
 }
 
 /* Instagram's embed sets its own inline width; keep it inside the grid cell */

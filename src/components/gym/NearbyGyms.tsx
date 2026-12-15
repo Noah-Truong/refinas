@@ -23,7 +23,7 @@ export function NearbyGyms({ gym }: { gym: Gym }) {
       <ul className={styles.list}>
         {gym.nearbyGyms.map((nearby) => (
           <li key={nearby.slug} className={styles.item}>
-            <Link href={`/gym/${nearby.slug}`} className={styles.link}>
+            <Link href={`/gym/${nearby.slug}/`} className={styles.link}>
               <span className={styles.linkBody}>
                 <span className={styles.name}><GymName name={nearby.name} /></span>
                 {nearby.accessNote && (
@@ -36,7 +36,7 @@ export function NearbyGyms({ gym }: { gym: Gym }) {
         ))}
       </ul>
       <div className={styles.moreWrapper}>
-        <Button href="/gym" variant="secondary">
+        <Button href="/gym/" variant="secondary">
           他の店舗を探す
         </Button>
       </div>

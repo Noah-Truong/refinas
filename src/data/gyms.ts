@@ -17,6 +17,18 @@ import {
 } from './brand';
 
 /**
+ * meta description overrides. Everything else uses the live page's description as is (client:
+ * 現状のものを引き継ぎ); these fix obvious typos on the live pages, and 難波本店, whose live
+ * page has no description.
+ */
+const SEO_DESCRIPTION: Record<string, string> = {
+  nambahonten:
+    '難波でキックボクシングならキックボクシングジムリフィナス難波本店。地下鉄御堂筋線「なんば駅」6番出口より徒歩1分！初心者を対象にフィットネス感覚でパンチやキックの練習をします。脂肪燃焼効果の高いキックボクシングで痩せやすく美しいからだを目指しましょう！',
+};
+const fixTypos = (s: string) =>
+  s.replace('キックボクシングジならキックボクシング', 'キックボクシングならキックボクシングジム').replace('、ンチや', '、パンチや');
+
+/**
  * The 37 published stores: per-store facts from the official pages (stores.generated.ts)
  * merged with the brand-wide content in brand.ts. Order = the official store list
  * (north → south), which the /gym list page and the footer follow.
@@ -86,6 +98,6 @@ export const gyms: Gym[] = storeRecords.map((r): Gym => {
     contactUrl: r.reserveUrl,
     sns: { instagram: BRAND_INSTAGRAM },
 
-    seo: { description: r.seoDescription },
+    seo: { description: SEO_DESCRIPTION[r.slug] ?? fixTypos(r.seoDescription) },
   };
 });

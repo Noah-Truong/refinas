@@ -15,9 +15,12 @@ const siteNav = [
   { label: 'トレーナー紹介', href: `${OFFICIAL}/trainer/` },
   { label: 'ブログ', href: `${OFFICIAL}/blog/` },
   { label: 'コラム', href: `${OFFICIAL}/column/` },
-  { label: '店舗一覧', href: '/gym' },
+  { label: '店舗一覧', href: '/gym/' },
   { label: '採用サイト', href: `${OFFICIAL}/recruit/` },
 ] as const;
+
+/** Store-less pages (/gym/) book through the brand reservation page, like the refinas.jp header. */
+const BRAND_RESERVE_URL = 'https://refinas.net/reservation_system/index.php?_src=hptop';
 
 const SNS = {
   facebook: 'https://www.facebook.com/refinas2017/',
@@ -54,10 +57,11 @@ function SnsIcon({ kind }: { kind: 'facebook' | 'instagram' }) {
 /** Sticky site header: logo + refinas.jp site nav + SNS + trial CTA, SP drawer and bottom quick-nav. */
 export function SiteHeader({
   gym,
-  ctaLabel = gym.primaryCtaLabel,
+  ctaLabel = gym?.primaryCtaLabel ?? '無料体験を予約する',
   ctaShortLabel = '無料体験予約',
 }: {
-  gym: Gym;
+  /** omitted on store-less pages (the /gym/ list): no store anchors, brand reservation link */
+  gym?: Gym;
   /** ドロワー内ボタンの文言。サーバー側で <JaWrap> 済みのものを受け取り、「予 / 約する」のような語中改行を防ぐ
    *  （このファイルはクライアント部品なので、改行位置の辞書をここで読み込むとブラウザに送る JS が増えるため） */
   ctaLabel?: ReactNode;
@@ -95,7 +99,8 @@ export function SiteHeader({
     return () => document.removeEventListener('keydown', onKeyDown);
   }, [menuOpen]);
 
-  const anchors = storeNav.filter((item) => item.href !== '#staff' || gym.trainers.length > 0);
+  const anchors = gym ? storeNav.filter((item) => item.href !== '#staff' || gym.trainers.length > 0) : [];
+  const ctaUrl = gym?.primaryCtaUrl ?? BRAND_RESERVE_URL;
 
   return (
     <>
@@ -137,7 +142,7 @@ export function SiteHeader({
             </ul>
           </nav>
 
-          <a href={gym.primaryCtaUrl} className={styles.headerCta}>
+          <a href={ctaUrl} className={styles.headerCta}>
             初回無料体験
             <br />
             今すぐ予約する
@@ -168,22 +173,24 @@ export function SiteHeader({
         aria-hidden={!menuOpen}
       >
         <div className={styles.drawerCtas}>
-          <Link href={gym.primaryCtaUrl} className={styles.drawerTrial} onClick={() => setMenuOpen(false)}>
+          <Link href={ctaUrl} className={styles.drawerTrial} onClick={() => setMenuOpen(false)}>
             {ctaLabel}
           </Link>
         </div>
-        <ul className={styles.drawerList}>
-          <li className={styles.drawerStoreName}>
-            <GymName name={gym.name} />
-          </li>
-          {anchors.map((item) => (
-            <li key={item.href}>
-              <Link href={item.href} onClick={() => setMenuOpen(false)}>
-                {item.label}
-              </Link>
+        {gym && (
+          <ul className={styles.drawerList}>
+            <li className={styles.drawerStoreName}>
+              <GymName name={gym.name} />
             </li>
-          ))}
-        </ul>
+            {anchors.map((item) => (
+              <li key={item.href}>
+                <Link href={item.href} onClick={() => setMenuOpen(false)}>
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
         <ul className={styles.drawerList}>
           <li className={styles.drawerStoreName}>Refinas</li>
           {siteNav.map((item) => (
@@ -211,9 +218,13 @@ export function SiteHeader({
 
       {/* SP fixed bottom quick-nav (LAVA's bottom-menu) */}
       <nav className={styles.bottomBar} aria-label="クイックナビ">
-        <Link href="#access">アクセス</Link>
-        <Link href="#price">料金</Link>
-        <Link href={gym.primaryCtaUrl} className={styles.bottomBarCta}>
+        {gym && (
+          <>
+            <Link href="#access">アクセス</Link>
+            <Link href="#price">料金</Link>
+          </>
+        )}
+        <Link href={ctaUrl} className={styles.bottomBarCta}>
           {ctaShortLabel}
         </Link>
       </nav>

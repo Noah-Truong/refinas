@@ -31,6 +31,13 @@ export const metadata: Metadata = {
   },
   description:
     '「理想」に向かい「輝き続ける」人々のために。初心者・女性歓迎のキックボクシングジム Refinas（リフィナス）。全37店舗。',
+  openGraph: {
+    type: 'website',
+    locale: 'ja_JP',
+    siteName: 'キックボクシングジム Refinas',
+    images: [{ url: '/og/default.jpg', width: 1200, height: 630, alt: 'キックボクシングジム Refinas' }],
+  },
+  twitter: { card: 'summary_large_image' },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

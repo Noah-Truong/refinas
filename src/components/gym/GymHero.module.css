@@ -134,6 +134,9 @@
 }
 
 .subtitle {
+  display: block;
+  margin: 0;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.5);
   font-style: normal;
   font-size: var(--text-small);
   font-weight: 500;
