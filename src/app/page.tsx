@@ -6,5 +6,5 @@ import { redirect } from 'next/navigation';
  * page the user is already on, per the no-self-pointing-nav requirement.)
  */
 export default function Home() {
-  redirect('/gym');
+  redirect('/gym/');
 }

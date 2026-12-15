@@ -6,7 +6,7 @@ Next.js 15 (App Router, TS, CSS Modules — no Tailwind, no UI deps) demo reprod
 
 ## Commands
 - `npm run dev` / `npm run build` / `npm start`
-- Routes: `/gym/<slug>` for all 37 stores (slugs = the official refinas.jp URLs), `/gym` (list)
+- Routes: `/gym/<slug>/` for all 37 stores (slugs = the official refinas.jp URLs), `/gym/` (list)
 
 ## Rules
 - All colors/spacing/type via CSS vars in `src/styles/tokens.css` — never hardcode colors.
@@ -19,6 +19,11 @@ Next.js 15 (App Router, TS, CSS Modules — no Tailwind, no UI deps) demo reprod
   `stores.generated.ts` and `public/stores/`, `public/trainers/`, `public/columns/` are generated from
   the official store pages — do not hand-edit store facts there; brand-wide copy lives in `brand.ts`.
   The CMS build will swap in fetching with the same signatures.
+- URLs match refinas.jp exactly, trailing slash included (`trailingSlash: true`): `/gym/<slug>/`.
+  Write internal links with the slash. `<title>`/h1 = the store name as on the live page.
+  Non-refinas.jp hosts (e.g. *.vercel.app) get `X-Robots-Tag: noindex` from next.config.
+  Store sitemap: `/gym/sitemap.xml`. `python3 scripts/sync_official.py [--dry-run]` re-syncs
+  address/access text with the live store pages.
 - Design language (red/blue/white per client minutes `context/02-client-feedback/2026-07-07-fix1-minutes.pdf`; surface
   language matched to yoga-lava.com 2026-07-15): brand red #D8212C for CTA/emphasis, brand blue
   #0E6EB8 for contrast bands/secondary accents, white/#F8F7F7 grounds — no black/dark grounds,

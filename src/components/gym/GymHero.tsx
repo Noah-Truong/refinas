@@ -69,8 +69,9 @@ export function GymHero({ gym }: { gym: Gym }) {
               <span>
                 <GymName name={gym.name} />
               </span>
-              <span className={styles.subtitle}>{gym.area}</span>
             </h1>
+            {/* 地域名は見出しの外に置く（h1 は公式ページと同じく店名のみ） */}
+            <p className={styles.subtitle}>{gym.area}</p>
           </div>
         </div>
         <div className={styles.description}>

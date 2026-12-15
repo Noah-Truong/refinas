@@ -55,9 +55,23 @@
 }
 
 .siteNav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   padding: 6px 0;
   border-bottom: 2px solid transparent;
   transition: border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+
+/* ">" before each link, as on the refinas.jp header */
+.siteNav a::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-top: 1.5px solid currentColor;
+  border-right: 1.5px solid currentColor;
+  transform: rotate(45deg);
+  flex-shrink: 0;
 }
 
 .siteNav a:hover {
@@ -67,7 +81,7 @@
 .sns {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 10px;
 }
 
 .sns a,
@@ -75,19 +89,28 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
-  color: var(--color-ink);
-  transition: color var(--dur-fast) var(--ease-out);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--color-ink);
+  color: var(--color-on-brand);
+  transition: background var(--dur-fast) var(--ease-out);
+}
+
+.sns a svg,
+.drawerSns a svg {
+  width: 17px;
+  height: 17px;
 }
 
 .sns a:hover,
 .drawerSns a:hover {
-  color: var(--color-brand);
+  background: var(--color-brand);
 }
 
 /* trial CTA as a tab hanging from the header's top edge (LAVA pattern) */
 .headerCta {
+  position: relative;
   flex-shrink: 0;
   align-self: flex-start;
   margin-top: -10px; /* cancel .inner's top padding so the tab touches the viewport edge */
@@ -98,7 +121,7 @@
   line-height: 1.35;
   white-space: nowrap;
   min-height: 64px;
-  padding: 10px 22px;
+  padding: 10px 22px 10px 34px;
   background: var(--color-brand);
   color: var(--color-on-brand);
   font-family: var(--font-heading);
@@ -106,6 +129,20 @@
   font-size: var(--text-small);
   letter-spacing: 0.04em;
   transition: background var(--dur-fast) var(--ease-out);
+}
+
+/* ">" at the left edge of the red tab, as on the refinas.jp header */
+.headerCta::before {
+  content: '';
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  margin-top: -3px;
+  border-top: 1.5px solid currentColor;
+  border-right: 1.5px solid currentColor;
+  transform: rotate(45deg);
 }
 
 .headerCta:hover {

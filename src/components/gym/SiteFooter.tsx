@@ -6,6 +6,7 @@ import { ArrowLink } from '@/components/ui/ArrowLink';
 import styles from './SiteFooter.module.css';
 import { JaWrap } from '@/components/ui/JaWrap';
 import { Fragment } from 'react';
+import { BRAND_INSTAGRAM, BRAND_RESERVE_URL, BRAND_TEL, hours as brandHours } from '@/data/brand';
 
 /** 会員規約（令和7年7月1日発効）— refinas.jp 掲載のPDF */
 const MEMBER_TERMS_URL = 'https://refinas.jp/wp/wp-content/uploads/1356144f490feb5bd66a26003568ac8b.pdf';
@@ -39,14 +40,17 @@ function YoutubeIcon() {
 }
 
 /** Footer: trial support band + brand statement band + footer proper (3 stacked full-bleed bands). */
-export function SiteFooter({ gym }: { gym: Gym }) {
-  const tel = gym.telCta ?? gym.tel;
+export function SiteFooter({ gym }: { gym?: Gym }) {
+  // Without a store (the /gym/ list) the footer falls back to the brand-wide values.
+  const tel = gym ? gym.telCta ?? gym.tel : BRAND_TEL;
+  const ctaUrl = gym?.primaryCtaUrl ?? BRAND_RESERVE_URL;
+  const ctaLabel = gym?.primaryCtaLabel ?? '無料体験を予約する';
   /** 「平日 11:00〜22:00」のような時間帯ごとの単位。単位の内部では折り返させない。 */
-  const hourUnits = gym.hours.map((h) => `${h.label} ${h.time}`);
+  const hourUnits = (gym?.hours ?? brandHours).map((h) => `${h.label} ${h.time}`);
   const sns = [
-    { key: 'instagram', label: 'Instagram', href: gym.sns?.instagram, icon: <InstagramIcon /> },
-    { key: 'line', label: 'LINE', href: gym.sns?.line, icon: <LineIcon /> },
-    { key: 'youtube', label: 'YouTube', href: gym.sns?.youtube, icon: <YoutubeIcon /> },
+    { key: 'instagram', label: 'Instagram', href: gym ? gym.sns?.instagram : BRAND_INSTAGRAM, icon: <InstagramIcon /> },
+    { key: 'line', label: 'LINE', href: gym?.sns?.line, icon: <LineIcon /> },
+    { key: 'youtube', label: 'YouTube', href: gym?.sns?.youtube, icon: <YoutubeIcon /> },
   ].filter((item): item is typeof item & { href: string } => Boolean(item.href));
   return (
     <footer className={styles.footer}>
@@ -54,8 +58,8 @@ export function SiteFooter({ gym }: { gym: Gym }) {
       <div className={styles.trialBand}>
         <Container>
           <div className={styles.trialInner}>
-            <Button href={gym.primaryCtaUrl} size="lg" catchText="まずは気軽に無料体験から">
-              {gym.primaryCtaLabel}
+            <Button href={ctaUrl} size="lg" catchText="まずは気軽に無料体験から">
+              {ctaLabel}
             </Button>
             <div className={styles.support}>
               <div className={styles.supportCol}>
