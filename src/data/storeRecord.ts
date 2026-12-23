@@ -16,7 +16,10 @@ export type StoreRecord = {
   postalCode: string;
   address: string;
   access: Gym['access'];
+  /** the store's own Google Maps position (not the viewport centre of the official embed) */
   geo: { lat: number; lng: number };
+  /** Google Maps feature id of the store's business listing, as used in the official embeds */
+  mapPlaceId: string;
   nearestLabel: string | null;
   reserveUrl: string;
   heroPhotos: Image[];

@@ -97,53 +97,81 @@
   }
 }
 
-/* ---------- Instagram voices ---------- */
+/* ---------- Instagram voices (photo + comment cards) ---------- */
 .igList {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-3);
-  align-items: start;
   list-style: none;
 }
 
-.igItem {
+.igCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
   min-width: 0;
-  /* embed.js first inserts each iframe absolutely positioned at full page width before
-     sizing it — make the item its containing block and clip that moment, so the page
-     never widens */
-  position: relative;
+  padding: var(--space-2);
+  background: var(--color-panel);
+  border-radius: var(--radius-md);
+}
+
+.igPhotoLink {
+  display: block;
   overflow: hidden;
 }
 
-/* Instagram's embed sets its own inline width; keep it inside the grid cell */
-.igEmbed,
-.igItem :global(iframe) {
-  width: 100% !important;
-  min-width: 0 !important;
-  max-width: 100% !important;
-  margin: 0 !important;
+.igPhoto {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  transition: transform var(--dur-fast) var(--ease-out);
 }
 
-.igEmbed {
-  min-height: 240px;
-  padding: var(--space-3);
-  background: var(--color-panel);
-  border: 0;
+.igPhotoLink:hover .igPhoto {
+  transform: scale(1.03);
+}
+
+.igQuote {
+  font-size: var(--text-small);
+  line-height: var(--leading-body);
+}
+
+.igMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px var(--space-1);
+  margin-top: auto;
+  font-size: var(--text-small);
+}
+
+.igLabel {
+  color: var(--color-muted);
+}
+
+.igLink {
+  color: var(--color-brand-blue);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 @media (max-width: 900px) {
-  /* SP: one post per swipe instead of five stacked posts */
+  /* SP: one card per swipe instead of five stacked cards */
   .igList {
     grid-template-columns: none;
     grid-auto-flow: column;
-    grid-auto-columns: 86%;
+    grid-auto-columns: 80%;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     overscroll-behavior-x: contain;
     padding-bottom: var(--space-1);
   }
 
-  .igItem {
+  .igCard {
     scroll-snap-align: start;
   }
 }

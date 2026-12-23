@@ -198,13 +198,42 @@ export const facilities: string[] = [
   'リング',
 ];
 
-/** 会員様の声：refinas.jp/voice/ に掲載の Instagram 投稿（全店共通・client 2026-12） */
-export const voiceInstagram: string[] = [
-  'https://www.instagram.com/p/CR6EZ0GBEoq/',
-  'https://www.instagram.com/p/CSOZLYQLUDV/',
-  'https://www.instagram.com/p/CSfzGsnF1v5/',
-  'https://www.instagram.com/p/CStBqGvLE_w/',
-  'https://www.instagram.com/p/CUWzNagLIix/',
+/**
+ * 会員様の声：refinas.jp/voice/ に掲載されている神戸三宮店の公式Instagram投稿（全店共通・client 2026-12）。
+ * 埋め込みではなく画像そのものを表示（2026-12-23）。quote は各投稿の『』内の会員様コメント（絵文字のみ除去）。
+ */
+const voicePhoto = (code: string, alt: string): Image => ({ url: `/voices/${code}.webp`, width: 720, height: 900, alt });
+export const voiceInstagram: NonNullable<Gym['voiceInstagram']> = [
+  {
+    url: 'https://www.instagram.com/p/CR6EZ0GBEoq/',
+    image: voicePhoto('CR6EZ0GBEoq', 'サンドバッグに向かって構える会員様'),
+    quote: 'キックボクシングの技術を身につけながら楽しく、自分磨きができるので半年も続いています。これからも頑張ります。',
+    label: '神戸三宮店 会員様',
+  },
+  {
+    url: 'https://www.instagram.com/p/CSOZLYQLUDV/',
+    image: voicePhoto('CSOZLYQLUDV', 'ハイキックをする会員様'),
+    quote: '駅が近くて通いやすいという事で始めたら楽しかったので続いています。キックボクシングの技術を更に高めていきたいです。',
+    label: '神戸三宮店 会員様',
+  },
+  {
+    url: 'https://www.instagram.com/p/CSfzGsnF1v5/',
+    image: voicePhoto('CSfzGsnF1v5', '鏡の前でキックを練習する会員様'),
+    quote: 'フィットネス感覚で通っている中でも、キックボクシングの細かな技術指導もしてくれて、やりがいを感じ熱くなれます。',
+    label: '神戸三宮店 会員様',
+  },
+  {
+    url: 'https://www.instagram.com/p/CStBqGvLE_w/',
+    image: voicePhoto('CStBqGvLE_w', 'グローブを着けて並ぶ姉妹の会員様'),
+    quote: '姉妹揃って引き締まった体を作るために始めました。キックボクシングだからこその爽快感もあり、2人揃って楽しく続けられています。',
+    label: '神戸三宮店 会員様（姉妹）',
+  },
+  {
+    url: 'https://www.instagram.com/p/CUWzNagLIix/',
+    image: voicePhoto('CUWzNagLIix', 'ファイティングポーズをとる会員様'),
+    quote: '元々似たようなジムに通っていたこともあり、様々な細かい指導をしてくれる事で、ミット打ちも上達していき、とても楽しく通えています。',
+    label: '神戸三宮店 会員様',
+  },
 ];
 
 export const paymentMethods: string[] = ['月会費：口座振替', '初期費用：現金・クレジットカード'];

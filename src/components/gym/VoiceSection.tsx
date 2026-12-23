@@ -1,5 +1,4 @@
 import Image from 'next/image';
-import Script from 'next/script';
 import type { Gym } from '@/types/gym';
 import { SectionTitle } from '@/components/ui/SectionTitle';
 import { Button } from '@/components/ui/Button';
@@ -60,29 +59,40 @@ export function VoiceSection({ gym }: { gym: Gym }) {
 }
 
 /**
- * Member voices as Instagram posts (official embed). Instagram's embed.js swaps each
- * blockquote for an auto-sized iframe; without JS the blockquote stays a plain link.
+ * Member voices from the official Instagram, shown as the post photo + the member's comment
+ * (client 2026-12-23: 埋め込みではなく画像そのものを表示). Each card links to its post.
  */
-function InstagramVoices({ gym, posts }: { gym: Gym; posts: string[] }) {
+function InstagramVoices({ gym, posts }: { gym: Gym; posts: NonNullable<Gym['voiceInstagram']> }) {
   return (
     <>
       <SectionTitle kicker="VOICE" title="Refinas会員様の声" />
       <ul className={styles.igList}>
-        {posts.map((url) => (
-          <li key={url} className={styles.igItem}>
-            <blockquote
-              className={`instagram-media ${styles.igEmbed}`}
-              data-instgrm-permalink={url}
-              data-instgrm-version="14"
-            >
-              <a href={url} target="_blank" rel="noopener noreferrer">
+        {posts.map((post) => (
+          <li key={post.url} className={styles.igCard}>
+            <a href={post.url} target="_blank" rel="noopener noreferrer" className={styles.igPhotoLink}>
+              <Image
+                src={post.image.url}
+                width={post.image.width}
+                height={post.image.height}
+                alt={post.image.alt}
+                sizes="(max-width: 900px) 80vw, 260px"
+                className={styles.igPhoto}
+              />
+            </a>
+            <p className={styles.igQuote}>
+              <JaWrap>{`「${post.quote}」`}</JaWrap>
+            </p>
+            <p className={styles.igMeta}>
+              <span className={styles.igLabel}>
+                <JaWrap>{post.label}</JaWrap>
+              </span>
+              <a href={post.url} target="_blank" rel="noopener noreferrer" className={styles.igLink}>
                 Instagramで見る
               </a>
-            </blockquote>
+            </p>
           </li>
         ))}
       </ul>
-      <Script src="https://www.instagram.com/embed.js" strategy="lazyOnload" />
       <ul className={styles.notes}>
         <li className={styles.note}><JaWrap>Refinas公式Instagramに掲載した会員様の声です。</JaWrap></li>
         <li className={styles.note}><JaWrap>会員様個人の感想であり、効果・効能を保証するものではありません。</JaWrap></li>

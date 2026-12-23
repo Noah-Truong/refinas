@@ -30,6 +30,7 @@ export type Gym = {
   accessNote?: string;
   parking?: string;
   geo?: { lat: number; lng: number };
+  /** Google Maps feature id (0x…:0x…) of the store listing — the map pins the store by name */
   mapPlaceId?: string;
 
   // Hours
@@ -74,8 +75,8 @@ export type Gym = {
   trainers: Array<{ name: string; nameKana?: string; role?: string; profile: string; photo?: Image }>;
   /** consentConfirmed is required by checklist ⑪ (★) — voices without it are never rendered */
   voices?: Array<{ label: string; comment: string; tags?: string[]; consentConfirmed: boolean }>;
-  /** Instagram posts shown as member voices (client 2026-12: refinas.jp/voice/ の投稿を全店に掲載) */
-  voiceInstagram?: string[];
+  /** member voices from the official Instagram (refinas.jp/voice/): photo + quoted comment, linking to the post */
+  voiceInstagram?: Array<{ url: string; image: Image; quote: string; label: string }>;
 
   // ⑥ FAQ / News / Nearby
   faqs: Array<{ q: string; a: string }>;

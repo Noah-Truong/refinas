@@ -25,9 +25,10 @@ export const storeRecords: StoreRecord[] = [
       }
     ],
     "geo": {
-      "lat": 43.062837,
-      "lng": 141.352172
+      "lat": 43.062846,
+      "lng": 141.352185
     },
+    "mapPlaceId": "0x5f0b29e24f9d515d:0x884cd56d6ad6d7e1",
     "nearestLabel": "大通駅 徒歩3分",
     "reserveUrl": "https://refinas.net/reservation_system/calendar.php?branch_id=28&item_id=9",
     "heroPhotos": [
@@ -146,6 +147,7 @@ export const storeRecords: StoreRecord[] = [
       "lat": 38.263306,
       "lng": 140.878524
     },
+    "mapPlaceId": "0x5f8a2902e823ff01:0xbd26ab04b594866",
     "nearestLabel": "仙台駅 徒歩3分",
     "reserveUrl": "https://refinas.net/reservation_system/calendar.php?branch_id=22&item_id=9",
     "heroPhotos": [
@@ -265,8 +267,9 @@ export const storeRecords: StoreRecord[] = [
     ],
     "geo": {
       "lat": 35.685156,
-      "lng": 139.696103
+      "lng": 139.696104
     },
+    "mapPlaceId": "0x60188d9b7da1a3c1:0x918b396a391a500f",
     "nearestLabel": "新宿駅 徒歩5分",
     "reserveUrl": "https://refinas.net/reservation_system/calendar.php?branch_id=46&item_id=9",
     "heroPhotos": [
@@ -432,6 +435,7 @@ export const storeRecords: StoreRecord[] = [
       "lat": 35.657882,
       "lng": 139.707931
     },
+    "mapPlaceId": "0x60188bc181aaf8f1:0xbaa91f9027b7f904",
     "nearestLabel": "渋谷駅 徒歩5分",
     "reserveUrl": "https://refinas.net/reservation_system/calendar.php?branch_id=18&item_id=9",
     "heroPhotos": [
@@ -583,6 +587,7 @@ export const storeRecords: StoreRecord[] = [
       "lat": 35.731503,
       "lng": 139.707073
     },
+    "mapPlaceId": "0x60188d7934c69ba3:0xe33c8de82d970281",
     "nearestLabel": "池袋駅 徒歩1分",
     "reserveUrl": "https://refinas.net/reservation_system/calendar.php?branch_id=20&item_id=9",
     "heroPhotos": [
@@ -712,6 +717,7 @@ export const storeRecords: StoreRecord[] = [
       "lat": 35.576616,
       "lng": 139.655771
     },
+    "mapPlaceId": "0x6018f5c5225c0b35:0x705c6aa2f4fe1336",
     "nearestLabel": "武蔵小杉駅 徒歩3分",
     "reserveUrl": "https://refinas.net/reservation_system/calendar.php?branch_id=45&item_id=9",
     "heroPhotos": [
@@ -856,6 +862,7 @@ export const storeRecords: StoreRecord[] = [
       "lat": 35.461084,
       "lng": 139.619091
     },
+    "mapPlaceId": "0x60185d17674fb515:0x5d0933701d5b3581",
     "nearestLabel": "横浜駅 徒歩9分",
     "reserveUrl": "https://refinas.net/reservation_system/calendar.php?branch_id=21&item_id=9",
     "heroPhotos": [
@@ -1024,6 +1031,7 @@ export const storeRecords: StoreRecord[] = [
       "lat": 35.534706,
       "lng": 139.689402
     },
+    "mapPlaceId": "0x60185f4883ef1401:0x64d92a3fb44e664e",
     "nearestLabel": "尻手駅 徒歩10分",
     "reserveUrl": "https://refinas.net/reservation_system/calendar.php?branch_id=24&item_id=9",
     "heroPhotos": [
@@ -1145,6 +1153,7 @@ export const storeRecords: StoreRecord[] = [
       "lat": 36.325405,
       "lng": 139.006025
     },
+    "mapPlaceId": "0x601e8da11c2da9f3:0xbe5def180573ed1c",
     "nearestLabel": "高崎駅 徒歩10分",
     "reserveUrl": "https://refinas.net/reservation_system/calendar.php?branch_id=30&item_id=9",
     "heroPhotos": [
@@ -1263,6 +1272,7 @@ export const storeRecords: StoreRecord[] = [
       "lat": 36.559122,
       "lng": 139.902629
     },
+    "mapPlaceId": "0x601f67bb240be8e5:0x3dec1b4dfe17221c",
     "nearestLabel": "宇都宮駅 徒歩8分",
     "reserveUrl": "https://refinas.net/reservation_system/calendar.php?branch_id=31&item_id=9",
     "heroPhotos": [
@@ -1381,6 +1391,7 @@ export const storeRecords: StoreRecord[] = [
       "lat": 35.860038,
       "lng": 139.653606
     },
+    "mapPlaceId": "0x6018ebb7a9743abf:0x8ded85c68bb99967",
     "nearestLabel": "浦和駅 徒歩7分",
     "reserveUrl": "https://refinas.net/reservation_system/calendar.php?branch_id=34&item_id=9",
     "heroPhotos": [
@@ -1479,8 +1490,9 @@ export const storeRecords: StoreRecord[] = [
     ],
     "geo": {
       "lat": 35.694466,
-      "lng": 139.980588
+      "lng": 139.983163
     },
+    "mapPlaceId": "0x60187f079cc59615:0x82a9677c7c1975bd",
     "nearestLabel": "船橋駅 徒歩10分",
     "reserveUrl": "https://refinas.net/reservation_system/calendar.php?branch_id=38&item_id=9",
     "heroPhotos": [
@@ -1644,8 +1656,9 @@ export const storeRecords: StoreRecord[] = [
     ],
     "geo": {
       "lat": 35.610346,
-      "lng": 139.982305
+      "lng": 140.122381
     },
+    "mapPlaceId": "0x6022858cbffc3895:0x5248484c330c8dbe",
     "nearestLabel": "千葉駅 徒歩9分",
     "reserveUrl": "https://refinas.net/reservation_system/calendar.php?branch_id=29&item_id=9",
     "heroPhotos": [
@@ -1761,9 +1774,10 @@ export const storeRecords: StoreRecord[] = [
       }
     ],
     "geo": {
-      "lat": 35.167195,
-      "lng": 136.876891
+      "lat": 35.162192,
+      "lng": 136.883379
     },
+    "mapPlaceId": "0x600377943e971eef:0xd0bcf7585cedd404",
     "nearestLabel": null,
     "reserveUrl": "https://refinas.net/reservation_system/calendar.php?branch_id=12&item_id=9",
     "heroPhotos": [
@@ -1894,8 +1908,9 @@ export const storeRecords: StoreRecord[] = [
     ],
     "geo": {
       "lat": 35.172201,
-      "lng": 136.771527
+      "lng": 136.911603
     },
+    "mapPlaceId": "0x600371edf92bb04f:0xdfe8c6b35f2b343",
     "nearestLabel": "栄駅 徒歩3分",
     "reserveUrl": "https://refinas.net/reservation_system/calendar.php?branch_id=19&item_id=9",
     "heroPhotos": [
@@ -2055,9 +2070,10 @@ export const storeRecords: StoreRecord[] = [
       }
     ],
     "geo": {
-      "lat": 34.701572,
-      "lng": 137.724356
+      "lat": 34.70162,
+      "lng": 137.727117
     },
+    "mapPlaceId": "0x601adf431ddb65ed:0xbb9ea686dab4b650",
     "nearestLabel": "浜松駅 徒歩8分",
     "reserveUrl": "https://refinas.net/reservation_system/calendar.php?branch_id=35&item_id=9",
     "heroPhotos": [
@@ -2194,9 +2210,9 @@ export const storeRecords: StoreRecord[] = [
         "accessNote": "JR東海道線「静岡」駅より徒歩約3分"
       },
       {
-        "slug": "nagoya",
-        "name": "キックボクシング名古屋 Refinas",
-        "accessNote": "名古屋駅、栄駅、ささしまライブ駅"
+        "slug": "sakae",
+        "name": "キックボクシング名古屋栄 Refinas",
+        "accessNote": "栄駅より徒歩3分"
       }
     ],
     "seoDescription": "浜松でキックボクシングジならキックボクシングリフィナス浜松。初心者を対象にフィットネス感覚で、パンチやキックの練習をします。リフィナス キックボクシングジム浜松店で痩せやすく美しいからだを目指しましょう！",
@@ -2220,6 +2236,7 @@ export const storeRecords: StoreRecord[] = [
       "lat": 34.973706,
       "lng": 138.38551
     },
+    "mapPlaceId": "0x601a49323927f783:0x4e77aa28d3d98dc5",
     "nearestLabel": "静岡駅 徒歩3分",
     "reserveUrl": "https://refinas.net/reservation_system/calendar.php?branch_id=25&item_id=9",
     "heroPhotos": [
@@ -2385,9 +2402,10 @@ export const storeRecords: StoreRecord[] = [
       }
     ],
     "geo": {
-      "lat": 34.698693,
-      "lng": 135.487969
+      "lat": 34.695883,
+      "lng": 135.492954
     },
+    "mapPlaceId": "0x6000e7eff228b997:0xee6cc051da5be3c9",
     "nearestLabel": "大阪駅 徒歩9分",
     "reserveUrl": "https://refinas.net/reservation_system/calendar.php?branch_id=7&item_id=9",
     "heroPhotos": [
@@ -2534,6 +2552,7 @@ export const storeRecords: StoreRecord[] = [
       "lat": 34.701549,
       "lng": 135.5036
     },
+    "mapPlaceId": "0x6000e7b27aff5e3f:0xff9c2a74421c29c4",
     "nearestLabel": "大阪梅田駅 徒歩9分",
     "reserveUrl": "https://refinas.net/reservation_system/calendar.php?branch_id=10&item_id=9",
     "heroPhotos": [
@@ -2669,6 +2688,7 @@ export const storeRecords: StoreRecord[] = [
       "lat": 34.674528,
       "lng": 135.50218
     },
+    "mapPlaceId": "0x6000e7e199ab4d77:0x5de6eadfa93224f3",
     "nearestLabel": "心斎橋駅 徒歩5分",
     "reserveUrl": "https://refinas.net/reservation_system/calendar.php?branch_id=8&item_id=9",
     "heroPhotos": [
@@ -2798,9 +2818,10 @@ export const storeRecords: StoreRecord[] = [
       }
     ],
     "geo": {
-      "lat": 34.664146,
-      "lng": 135.498631
+      "lat": 34.664068,
+      "lng": 135.498627
     },
+    "mapPlaceId": "0x6000e76d3d3d180f:0x8587092807c1adb7",
     "nearestLabel": "なんば駅 徒歩1分",
     "reserveUrl": "https://refinas.net/reservation_system/calendar.php?branch_id=6&item_id=9",
     "heroPhotos": [
@@ -2948,8 +2969,9 @@ export const storeRecords: StoreRecord[] = [
     ],
     "geo": {
       "lat": 34.849534,
-      "lng": 135.621244
+      "lng": 135.623818
     },
+    "mapPlaceId": "0x600103f8799d0e0f:0x57dc0e5359331135",
     "nearestLabel": "高槻市駅 徒歩2分",
     "reserveUrl": "https://refinas.net/reservation_system/calendar.php?branch_id=42&item_id=9",
     "heroPhotos": [
@@ -3109,9 +3131,10 @@ export const storeRecords: StoreRecord[] = [
       }
     ],
     "geo": {
-      "lat": 34.641023,
-      "lng": 135.51027
+      "lat": 34.641024,
+      "lng": 135.51285
     },
+    "mapPlaceId": "0x6000dd79530815e3:0x23c350734c14d2d4",
     "nearestLabel": "天王寺駅 徒歩7分",
     "reserveUrl": "https://refinas.net/reservation_system/calendar.php?branch_id=39&item_id=9",
     "heroPhotos": [
@@ -3232,6 +3255,7 @@ export const storeRecords: StoreRecord[] = [
       "lat": 34.424999,
       "lng": 135.341897
     },
+    "mapPlaceId": "0x6000c9b8f57edc8b:0x4702ec15ce09cfdd",
     "nearestLabel": "鶴原駅 徒歩7分",
     "reserveUrl": "https://refinas.net/reservation_system/calendar.php?branch_id=44&item_id=9",
     "heroPhotos": [
@@ -3367,6 +3391,7 @@ export const storeRecords: StoreRecord[] = [
       "lat": 34.691244,
       "lng": 135.196866
     },
+    "mapPlaceId": "0x60008f4620d9f49f:0x68b1976dcae43836",
     "nearestLabel": "三ノ宮駅 徒歩3分",
     "reserveUrl": "https://refinas.net/reservation_system/calendar.php?branch_id=9&item_id=9",
     "heroPhotos": [
@@ -3507,6 +3532,7 @@ export const storeRecords: StoreRecord[] = [
       "lat": 34.74572,
       "lng": 135.350919
     },
+    "mapPlaceId": "0x6000f349f5956a1d:0xfccf1bce6dba6629",
     "nearestLabel": "西宮北口駅 徒歩7分",
     "reserveUrl": "https://refinas.net/reservation_system/calendar.php?branch_id=17&item_id=9",
     "heroPhotos": [
@@ -3678,6 +3704,7 @@ export const storeRecords: StoreRecord[] = [
       "lat": 34.832125,
       "lng": 134.691308
     },
+    "mapPlaceId": "0x3554e12167e3fd1f:0x303356d90b9b086c",
     "nearestLabel": "山陽姫路駅 徒歩7分",
     "reserveUrl": "https://refinas.net/reservation_system/calendar.php?branch_id=33&item_id=9",
     "heroPhotos": [
@@ -3855,6 +3882,7 @@ export const storeRecords: StoreRecord[] = [
       "lat": 35.009781,
       "lng": 135.768741
     },
+    "mapPlaceId": "0x600109e072c9b7e7:0xa380a7a3d6909d2",
     "nearestLabel": "京都市役所前駅 徒歩2分",
     "reserveUrl": "https://refinas.net/reservation_system/calendar.php?branch_id=14&item_id=9",
     "heroPhotos": [
@@ -4017,6 +4045,7 @@ export const storeRecords: StoreRecord[] = [
       "lat": 35.007403,
       "lng": 135.756485
     },
+    "mapPlaceId": "0x600109e90dd35321:0x72bd0b4f81b5380e",
     "nearestLabel": "烏丸御池駅 徒歩5分",
     "reserveUrl": "https://refinas.net/reservation_system/calendar.php?branch_id=11&item_id=9",
     "heroPhotos": [
@@ -4154,9 +4183,10 @@ export const storeRecords: StoreRecord[] = [
       }
     ],
     "geo": {
-      "lat": 35.02187,
-      "lng": 135.962344
+      "lat": 35.021848,
+      "lng": 135.963326
     },
+    "mapPlaceId": "0x60017342a1dbb6e7:0x8b8a7101bbc233fb",
     "nearestLabel": "草津駅 徒歩2分",
     "reserveUrl": "https://refinas.net/reservation_system/calendar.php?branch_id=37&item_id=9",
     "heroPhotos": [
@@ -4276,6 +4306,7 @@ export const storeRecords: StoreRecord[] = [
       "lat": 34.692514,
       "lng": 135.784188
     },
+    "mapPlaceId": "0x60013b156e230803:0x1344063154627693",
     "nearestLabel": "大和西大寺駅 徒歩2分",
     "reserveUrl": "https://refinas.net/reservation_system/calendar.php?branch_id=15&item_id=9",
     "heroPhotos": [
@@ -4379,9 +4410,9 @@ export const storeRecords: StoreRecord[] = [
         "accessNote": "高槻市駅徒歩2分"
       },
       {
-        "slug": "hankyu",
-        "name": "キックボクシング梅田 Refinas",
-        "accessNote": "地下鉄御堂筋線 梅田駅"
+        "slug": "tennoji",
+        "name": "キックボクシング天王寺 Refinas",
+        "accessNote": "天王寺駅より徒歩7分"
       }
     ],
     "seoDescription": "奈良西大寺でキックボクシングジム・フィットネス・ジムをお探しならキックボクシングジムRefinas（リフィナス）奈良西大寺。近畿日本鉄道「大和西大寺駅」より徒歩2分！初心者を対象にフィットネス感覚で、パンチやキックの練習をします。脂肪燃焼効果の高いキックボクシングで痩せやすく美しいからだを目指しましょう！",
@@ -4398,9 +4429,10 @@ export const storeRecords: StoreRecord[] = [
     "address": "和歌山県岩出市中島862",
     "access": [],
     "geo": {
-      "lat": 34.260308,
-      "lng": 135.298506
+      "lat": 34.260198,
+      "lng": 135.298591
     },
+    "mapPlaceId": "0x60074b8408f39b81:0xb22b01576239ea9a",
     "nearestLabel": null,
     "reserveUrl": "https://refinas.net/reservation_system/calendar.php?branch_id=41&item_id=9",
     "heroPhotos": [
@@ -4545,6 +4577,7 @@ export const storeRecords: StoreRecord[] = [
       "lat": 34.66935,
       "lng": 133.924116
     },
+    "mapPlaceId": "0x35540765f2e83001:0x90bc8a484416edde",
     "nearestLabel": "西川緑道公園駅 徒歩6分",
     "reserveUrl": "https://refinas.net/reservation_system/calendar.php?branch_id=27&item_id=9",
     "heroPhotos": [
@@ -4654,6 +4687,7 @@ export const storeRecords: StoreRecord[] = [
       "lat": 34.392611,
       "lng": 132.463458
     },
+    "mapPlaceId": "0x355aa3572a3ade6d:0xc368f91aeae83643",
     "nearestLabel": "胡町駅 徒歩2分",
     "reserveUrl": "https://refinas.net/reservation_system/calendar.php?branch_id=16&item_id=9",
     "heroPhotos": [
@@ -4758,8 +4792,9 @@ export const storeRecords: StoreRecord[] = [
     ],
     "geo": {
       "lat": 33.593358,
-      "lng": 130.397543
+      "lng": 130.397541
     },
+    "mapPlaceId": "0x3541910a606784a5:0x54d9f4f15daa0005",
     "nearestLabel": "天神駅 徒歩5分",
     "reserveUrl": "https://refinas.net/reservation_system/calendar.php?branch_id=13&item_id=9",
     "heroPhotos": [
@@ -4898,6 +4933,7 @@ export const storeRecords: StoreRecord[] = [
       "lat": 32.799295,
       "lng": 130.707268
     },
+    "mapPlaceId": "0x3540f5c7697bb6ad:0x688a49bf286f6345",
     "nearestLabel": "辛島町駅 徒歩4分",
     "reserveUrl": "https://refinas.net/reservation_system/calendar.php?branch_id=23&item_id=9",
     "heroPhotos": [
@@ -5046,9 +5082,10 @@ export const storeRecords: StoreRecord[] = [
       }
     ],
     "geo": {
-      "lat": 26.218479,
-      "lng": 127.695191
+      "lat": 26.218455,
+      "lng": 127.695194
     },
+    "mapPlaceId": "0x34e569f6d9d88cad:0x39bc118f79fce187",
     "nearestLabel": "安里駅 徒歩5分",
     "reserveUrl": "https://refinas.net/reservation_system/calendar.php?branch_id=36&item_id=9",
     "heroPhotos": [

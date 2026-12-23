@@ -58,6 +58,7 @@ export const gyms: Gym[] = storeRecords.map((r): Gym => {
     // 駐車場は全店なし（client 2026-11）— 店舗ごとに変わったらここを上書き
     parking: 'なし',
     geo: r.geo,
+    mapPlaceId: r.mapPlaceId,
 
     hours,
     holiday: '毎週月曜（祝日の月曜も休館）',
