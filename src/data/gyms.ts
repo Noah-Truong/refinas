@@ -13,7 +13,7 @@ import {
   paymentMethods,
   plans,
   programs,
-  voiceInstagram,
+  voices,
 } from './brand';
 
 /**
@@ -80,9 +80,7 @@ export const gyms: Gym[] = storeRecords.map((r): Gym => {
       profile: t.profile,
       photo: t.photo ?? undefined,
     })),
-    // 会員様の声：文章の声はなし。公式 voice ページの Instagram 投稿を全店に掲載（client 2026-12）
-    voices: [],
-    voiceInstagram,
+    voices,
 
     faqs,
     // お知らせ：OFF（client 2026-12）

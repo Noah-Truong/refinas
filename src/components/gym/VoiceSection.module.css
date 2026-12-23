@@ -24,6 +24,7 @@
   width: 56px;
   height: 56px;
   object-fit: cover;
+  border-radius: 50%; /* photos take the round shape of the original person icon */
   flex-shrink: 0;
 }
 
@@ -94,84 +95,5 @@
 @media (max-width: 640px) {
   .list {
     grid-template-columns: 1fr;
-  }
-}
-
-/* ---------- Instagram voices (photo + comment cards) ---------- */
-.igList {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-3);
-  list-style: none;
-}
-
-.igCard {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  min-width: 0;
-  padding: var(--space-2);
-  background: var(--color-panel);
-  border-radius: var(--radius-md);
-}
-
-.igPhotoLink {
-  display: block;
-  overflow: hidden;
-}
-
-.igPhoto {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  transition: transform var(--dur-fast) var(--ease-out);
-}
-
-.igPhotoLink:hover .igPhoto {
-  transform: scale(1.03);
-}
-
-.igQuote {
-  font-size: var(--text-small);
-  line-height: var(--leading-body);
-}
-
-.igMeta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 4px var(--space-1);
-  margin-top: auto;
-  font-size: var(--text-small);
-}
-
-.igLabel {
-  color: var(--color-muted);
-}
-
-.igLink {
-  color: var(--color-brand-blue);
-  font-weight: 700;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-@media (max-width: 900px) {
-  /* SP: one card per swipe instead of five stacked cards */
-  .igList {
-    grid-template-columns: none;
-    grid-auto-flow: column;
-    grid-auto-columns: 80%;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    overscroll-behavior-x: contain;
-    padding-bottom: var(--space-1);
-  }
-
-  .igCard {
-    scroll-snap-align: start;
   }
 }
