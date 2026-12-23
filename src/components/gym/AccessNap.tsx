@@ -1,5 +1,6 @@
 import { Fragment } from 'react';
 import type { ReactNode } from 'react';
+import { mapEmbedUrl } from '@/lib/mapEmbed';
 import type { Gym } from '@/types/gym';
 import { SectionTitle } from '@/components/ui/SectionTitle';
 import { Button } from '@/components/ui/Button';
@@ -120,8 +121,7 @@ function FacilityIcon({ name }: { name: string }) {
 /** Access / NAP section (LAVA block 5): labeled rows (underlined h3 + content) + map + photo slider. */
 export function AccessNap({ gym }: { gym: Gym }) {
   const photos = gym.studioPhotos?.length ? gym.studioPhotos : (gym.heroPhotos ?? [gym.heroImage]);
-  // 住所で地図を引く（座標は公式ページの埋め込み由来で建物からずれる店舗があるため）
-  const mapQuery = encodeURIComponent(gym.address);
+  const mapSrc = mapEmbedUrl(gym);
   return (
     <>
       <SectionTitle title={<><GymName name={gym.name} />のアクセス情報</>} id="access" />
@@ -162,7 +162,7 @@ export function AccessNap({ gym }: { gym: Gym }) {
             </p>
           )}
           <iframe
-            src={`https://maps.google.com/maps?q=${mapQuery}&z=17&output=embed`}
+            src={mapSrc}
             title={`${gym.name}の地図`}
             loading="lazy"
             className={styles.map}

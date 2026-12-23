@@ -24,6 +24,7 @@
   width: 56px;
   height: 56px;
   object-fit: cover;
+  border-radius: 50%; /* photos take the round shape of the original person icon */
   flex-shrink: 0;
 }
 
@@ -94,56 +95,5 @@
 @media (max-width: 640px) {
   .list {
     grid-template-columns: 1fr;
-  }
-}
-
-/* ---------- Instagram voices ---------- */
-.igList {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-3);
-  align-items: start;
-  list-style: none;
-}
-
-.igItem {
-  min-width: 0;
-  /* embed.js first inserts each iframe absolutely positioned at full page width before
-     sizing it — make the item its containing block and clip that moment, so the page
-     never widens */
-  position: relative;
-  overflow: hidden;
-}
-
-/* Instagram's embed sets its own inline width; keep it inside the grid cell */
-.igEmbed,
-.igItem :global(iframe) {
-  width: 100% !important;
-  min-width: 0 !important;
-  max-width: 100% !important;
-  margin: 0 !important;
-}
-
-.igEmbed {
-  min-height: 240px;
-  padding: var(--space-3);
-  background: var(--color-panel);
-  border: 0;
-}
-
-@media (max-width: 900px) {
-  /* SP: one post per swipe instead of five stacked posts */
-  .igList {
-    grid-template-columns: none;
-    grid-auto-flow: column;
-    grid-auto-columns: 86%;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    overscroll-behavior-x: contain;
-    padding-bottom: var(--space-1);
-  }
-
-  .igItem {
-    scroll-snap-align: start;
   }
 }

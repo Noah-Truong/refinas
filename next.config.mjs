@@ -3,7 +3,7 @@
 // Build-time static assets under public/. They are referenced by stable, unhashed
 // paths, so they get a long max-age but stay revalidatable (no `immutable`) —
 // photos still change between client fix rounds.
-const STATIC_ASSET_DIRS = ['logo', 'photos', 'trainer', 'trainers', 'stores', 'columns', 'og', 'dummy'];
+const STATIC_ASSET_DIRS = ['logo', 'photos', 'trainer', 'trainers', 'stores', 'columns', 'voices', 'og', 'dummy'];
 
 const nextConfig = {
   outputFileTracingRoot: import.meta.dirname,

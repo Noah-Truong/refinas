@@ -13,7 +13,7 @@ import {
   paymentMethods,
   plans,
   programs,
-  voiceInstagram,
+  voices,
 } from './brand';
 
 /**
@@ -58,6 +58,7 @@ export const gyms: Gym[] = storeRecords.map((r): Gym => {
     // 駐車場は全店なし（client 2026-11）— 店舗ごとに変わったらここを上書き
     parking: 'なし',
     geo: r.geo,
+    mapPlaceId: r.mapPlaceId,
 
     hours,
     holiday: '毎週月曜（祝日の月曜も休館）',
@@ -79,9 +80,7 @@ export const gyms: Gym[] = storeRecords.map((r): Gym => {
       profile: t.profile,
       photo: t.photo ?? undefined,
     })),
-    // 会員様の声：文章の声はなし。公式 voice ページの Instagram 投稿を全店に掲載（client 2026-12）
-    voices: [],
-    voiceInstagram,
+    voices,
 
     faqs,
     // お知らせ：OFF（client 2026-12）

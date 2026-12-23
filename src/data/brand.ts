@@ -198,13 +198,46 @@ export const facilities: string[] = [
   'リング',
 ];
 
-/** 会員様の声：refinas.jp/voice/ に掲載の Instagram 投稿（全店共通・client 2026-12） */
-export const voiceInstagram: string[] = [
-  'https://www.instagram.com/p/CR6EZ0GBEoq/',
-  'https://www.instagram.com/p/CSOZLYQLUDV/',
-  'https://www.instagram.com/p/CSfzGsnF1v5/',
-  'https://www.instagram.com/p/CStBqGvLE_w/',
-  'https://www.instagram.com/p/CUWzNagLIix/',
+/**
+ * 会員様の声：refinas.jp/voice/ に掲載の公式Instagram投稿5件（神戸三宮店）。全店共通（client 2026-12）。
+ * comment は投稿の『』内の文章（絵文字のみ除去）、tags はその文中の言葉、photo は投稿の写真。
+ */
+export const voices: NonNullable<Gym['voices']> = [
+  {
+    label: '神戸三宮店 会員様',
+    comment: 'キックボクシングの技術を身につけながら楽しく、自分磨きができるので半年も続いています。これからも頑張ります。',
+    tags: ['自分磨き', '半年継続'],
+    photo: { url: '/voices/voice-01.webp', width: 224, height: 224, alt: '' },
+    consentConfirmed: true, // 公式サイト・公式Instagramで公開済みの投稿
+  },
+  {
+    label: '神戸三宮店 会員様',
+    comment: '駅が近くて通いやすいという事で始めたら楽しかったので続いています。キックボクシングの技術を更に高めていきたいです。',
+    tags: ['駅が近い', '通いやすい'],
+    photo: { url: '/voices/voice-02.webp', width: 224, height: 224, alt: '' },
+    consentConfirmed: true, // 公式サイト・公式Instagramで公開済みの投稿
+  },
+  {
+    label: '神戸三宮店 会員様',
+    comment: 'フィットネス感覚で通っている中でも、キックボクシングの細かな技術指導もしてくれて、やりがいを感じ熱くなれます。',
+    tags: ['フィットネス感覚', 'やりがい'],
+    photo: { url: '/voices/voice-03.webp', width: 224, height: 224, alt: '' },
+    consentConfirmed: true, // 公式サイト・公式Instagramで公開済みの投稿
+  },
+  {
+    label: '神戸三宮店 会員様',
+    comment: '姉妹揃って引き締まった体を作るために始めました。キックボクシングだからこその爽快感もあり、2人揃って楽しく続けられています。',
+    tags: ['姉妹で通う', '爽快感'],
+    photo: { url: '/voices/voice-04.webp', width: 224, height: 224, alt: '' },
+    consentConfirmed: true, // 公式サイト・公式Instagramで公開済みの投稿
+  },
+  {
+    label: '神戸三宮店 会員様',
+    comment: '元々似たようなジムに通っていたこともあり、様々な細かい指導をしてくれる事で、ミット打ちも上達していき、とても楽しく通えています。',
+    tags: ['ミット打ち', '細かい指導'],
+    photo: { url: '/voices/voice-05.webp', width: 224, height: 224, alt: '' },
+    consentConfirmed: true, // 公式サイト・公式Instagramで公開済みの投稿
+  },
 ];
 
 export const paymentMethods: string[] = ['月会費：口座振替', '初期費用：現金・クレジットカード'];
